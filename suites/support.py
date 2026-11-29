@@ -1,8 +1,9 @@
 """Customer-support task suite for the tracediff demo.
 
 Six tasks against a mock helpdesk. The v1 agent passes every check; the v2
-agent (a careless "optimization") fails six of them, including two policy
-violations where it refunds ineligible orders without checking.
+agent (a careless "optimization") fails 10 checks across 5 of the 6 tasks,
+including two policy violations where it refunds ineligible orders without
+checking.
 """
 
 SUITE = {

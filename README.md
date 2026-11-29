@@ -6,8 +6,11 @@
 ![Tests](https://img.shields.io/badge/tests-16%20passing-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
+For how the system is built (component map, diffing rules, storage formats, extension points, known limitations), see the [architecture deep dive](ARCHITECTURE.md).
+
 ## Table of Contents
 
+- [Architecture deep dive](ARCHITECTURE.md)
 - [Features](#features)
 - [Installation](#installation)
 - [Usage](#usage)
