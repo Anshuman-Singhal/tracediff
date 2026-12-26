@@ -29,13 +29,23 @@ def run_suite(
     task_ids: list[str] | None = None,
 ) -> dict[str, Any]:
     suite = load_suite(suite_name)
-    out = Path(out_dir)
-    out.mkdir(parents=True, exist_ok=True)
-
-    results: dict[str, Any] = {}
     tasks = suite["tasks"]
     if task_ids:
+        # A typo here used to filter down to fewer tasks, or none, and
+        # still write a run.json that diffs clean. Name the bad ids.
+        known = {t["id"] for t in tasks}
+        unknown = [t for t in task_ids if t not in known]
+        if unknown:
+            raise ValueError(
+                f"Unknown task id(s) for suite '{suite_name}': "
+                f"{', '.join(unknown)}. "
+                f"Available: {', '.join(sorted(known))}"
+            )
         tasks = [t for t in tasks if t["id"] in task_ids]
+
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    results: dict[str, Any] = {}
     print(f"Running suite '{suite_name}' with agent '{agent.name}' ({len(tasks)} tasks)")
 
     for i, task in enumerate(tasks, 1):

@@ -3,7 +3,7 @@
 > Regression testing for AI agents. Change a prompt, swap a model, add a tool: tracediff shows exactly what changed in agent behavior.
 
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
-![Tests](https://img.shields.io/badge/tests-16%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-17%20passing-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
 For how the system is built (component map, diffing rules, storage formats, extension points, known limitations), see the [architecture deep dive](ARCHITECTURE.md).
@@ -61,7 +61,7 @@ python3 -m tracediff run --suite support --agent v2 --out runs/candidate
 python3 -m tracediff diff runs/baseline runs/candidate --html runs/diff.html
 python3 -m tracediff report runs/baseline   # summarize a single run
 python3 -m tracediff list                   # list suites and agents
-python3 -m unittest discover -s tests -t .  # 16 tests, all offline
+python3 -m unittest discover -s tests -t .  # 17 tests, all offline
 ```
 
 ## Example output
@@ -159,7 +159,7 @@ tracediff/
     cli.py         # argparse CLI
   suites/
     support.py     # 6-task customer-support suite
-  tests/           # 16 unit and end-to-end tests (stdlib unittest)
+  tests/           # 17 unit and end-to-end tests (stdlib unittest)
   demo.sh          # full demo: baseline run, candidate run, diff, HTML report
   runs/            # generated run output (created by demo.sh)
 ```

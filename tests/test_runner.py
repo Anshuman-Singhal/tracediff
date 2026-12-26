@@ -24,6 +24,12 @@ class TestDemoSuite(unittest.TestCase):
             self.assertIn("t2", regressed_ids)  # refunds a non-refundable e-book
             self.assertIn("t3", regressed_ids)  # refunds a $899 order without approval
 
+    def test_unknown_task_id_is_an_error_not_an_empty_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError, "nope-typo"):
+                run_suite("support", PolicyAgent(POLICIES["v1"]),
+                          f"{tmp}/out", task_ids=["nope-typo"])
+
     def test_runs_are_deterministic(self):
         with tempfile.TemporaryDirectory() as tmp:
             first = run_suite("support", PolicyAgent(POLICIES["v1"]), f"{tmp}/a")
